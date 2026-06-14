@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Neon Cyber-Breaker</title>
+  <!-- YouTube Playables SDK -->
+  <script src="https://www.youtube.com/game_api/v1"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/index-Bzrjw2qq.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Ddd2QvSP.css">
+</head>
+<body>
+  <div id="app-container">
+    <!-- Game Canvas -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Main Menu Overlay -->
+    <div id="main-menu" class="overlay active">
+      <div class="menu-box">
+        <h1 class="game-title">CYBER<br><span class="highlight">BREAKER</span></h1>
+        <p class="game-subtitle">NEON RETRO ARCADE</p>
+        
+        <div class="menu-buttons">
+          <button id="start-btn" class="btn primary-btn">
+            <span class="btn-glow"></span>
+            PLAY GAME
+          </button>
+          <button id="leaderboard-btn" class="btn secondary-btn">LEADERBOARD</button>
+          <button id="settings-btn" class="btn secondary-btn">SETTINGS</button>
+        </div>
+
+        <div class="high-score-display">
+          <span>HIGH SCORE: </span><span id="menu-high-score">000000</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Overlay -->
+    <div id="settings-menu" class="overlay">
+      <div class="menu-box">
+        <h2>SETTINGS</h2>
+        <div class="settings-list">
+          <div class="setting-item">
+            <span>SOUND EFFECTS</span>
+            <label class="switch">
+              <input type="checkbox" id="sound-toggle" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="setting-item">
+            <span>SCREEN SHAKE</span>
+            <label class="switch">
+              <input type="checkbox" id="shake-toggle" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+        <button id="settings-back-btn" class="btn secondary-btn">BACK</button>
+      </div>
+    </div>
+
+    <!-- Name Input Overlay -->
+    <div id="name-menu" class="overlay">
+      <div class="menu-box">
+        <h2>ENTER USERNAME</h2>
+        <input type="text" id="player-name-input" maxlength="8" placeholder="PLAYER" class="neon-input">
+        <button id="name-submit-btn" class="btn primary-btn" style="margin-top: 25px;">
+          <span class="btn-glow"></span>
+          START GAME
+        </button>
+      </div>
+    </div>
+
+    <!-- Leaderboard Overlay -->
+    <div id="leaderboard-menu" class="overlay">
+      <div class="menu-box">
+        <h2>TOP BREAKERS</h2>
+        <div class="leaderboard-list" id="leaderboard-list">
+          <!-- Injected via JS -->
+        </div>
+        <button id="leaderboard-back-btn" class="btn secondary-btn" style="margin-top: 15px;">BACK</button>
+      </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="game-over" class="overlay">
+      <div class="menu-box">
+        <h2 class="game-over-title">GAME OVER</h2>
+        <p class="score-label">FINAL SCORE</p>
+        <p id="final-score" class="score-value">000000</p>
+        
+        <div id="new-high-score-badge" class="badge animate-pulse">NEW HIGH SCORE!</div>
+
+        <div class="menu-buttons">
+          <button id="restart-btn" class="btn primary-btn">
+            <span class="btn-glow"></span>
+            PLAY AGAIN
+          </button>
+          <button id="menu-btn" class="btn secondary-btn">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HUD Overlay (Heads-up display, always visible during gameplay) -->
+    <div id="hud" class="hud-container">
+      <div class="hud-item score-hud">
+        <span class="hud-label">SCORE</span>
+        <span id="hud-score" class="hud-val">000000</span>
+      </div>
+      <div class="hud-item lives-hud">
+        <span class="hud-label">LIVES</span>
+        <div id="hud-lives" class="lives-icons"></div>
+      </div>
+      <div class="hud-item level-hud">
+        <span class="hud-label">LEVEL</span>
+        <span id="hud-level" class="hud-val">01</span>
+      </div>
+      <!-- Active Power-up indicator -->
+      <div id="powerup-hud" class="powerup-hud-item hidden">
+        <span id="powerup-name" class="powerup-label">LASER PADDLE</span>
+        <div class="powerup-bar-container">
+          <div id="powerup-bar" class="powerup-bar-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
